@@ -57,17 +57,4 @@
       extraWish.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
   });
-
-  const greetingAudio = document.getElementById('greetingAudio');
-  let completedPlays = 0;
-  greetingAudio.addEventListener('ended', () => {
-    completedPlays += 1;
-    if (completedPlays >= 15) return;
-    greetingAudio.play().catch((error) => {
-      console.warn('Audio replay failed.', error);
-    });
-  });
-  greetingAudio.play().catch((error) => {
-    console.warn('Audio autoplay was blocked or failed.', error);
-  });
 })();
