@@ -52,7 +52,7 @@
     const isOpening = extraWish.hidden;
     extraWish.hidden = !isOpening;
     button.setAttribute('aria-expanded', String(isOpening));
-    button.querySelector('span:first-child').textContent = isOpening ? 'Тілегіңіз ашылды!' : 'Жылы тілекті ашу';
+    button.querySelector('span:first-child').textContent = isOpening ? 'Букетіңіз дайын!' : 'Букетті ашу';
     if (isOpening) {
       extraWish.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
