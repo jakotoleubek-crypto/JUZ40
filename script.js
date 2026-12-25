@@ -57,4 +57,28 @@
       extraWish.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
     }
   });
+
+  const greetingAudio = document.getElementById('greetingAudio');
+  let completedPlays = 0;
+
+  function startAudio() {
+    greetingAudio.play().then(() => {
+      document.removeEventListener('pointerdown', startAudio);
+      document.removeEventListener('keydown', startAudio);
+    }).catch((error) => {
+      if (error.name === 'NotAllowedError') {
+        console.info('Audio playback is waiting for a user interaction.');
+      } else {
+        console.error('Audio playback failed.', error);
+      }
+    });
+  }
+
+  document.addEventListener('pointerdown', startAudio, { passive: true });
+  document.addEventListener('keydown', startAudio);
+  greetingAudio.addEventListener('ended', () => {
+    completedPlays += 1;
+    if (completedPlays < 15) startAudio();
+  });
+  startAudio();
 })();
